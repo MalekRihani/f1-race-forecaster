@@ -1,0 +1,74 @@
+{
+  "temperature": {
+    "model": 0.750406076378181,
+    "grid": 3.4261527419623823
+  },
+  "2025": {
+    "model": {
+      "spearman": 0.658,
+      "winner_hit": 0.625,
+      "podium_overlap": 0.75,
+      "top10_overlap": 0.758,
+      "win_logloss": 0.0904,
+      "podium_brier": 0.0552,
+      "races": 24
+    },
+    "grid_baseline": {
+      "spearman": 0.657,
+      "winner_hit": 0.667,
+      "podium_overlap": 0.75,
+      "top10_overlap": 0.779,
+      "win_logloss": 0.1172,
+      "podium_brier": 0.0677,
+      "races": 24
+    }
+  },
+  "2026": {
+    "model": {
+      "spearman": 0.69,
+      "winner_hit": 0.696,
+      "podium_overlap": 0.594,
+      "top10_overlap": 0.783,
+      "win_logloss": 0.0911,
+      "podium_brier": 0.0646,
+      "races": 23
+    },
+    "grid_baseline": {
+      "spearman": 0.655,
+      "winner_hit": 0.652,
+      "podium_overlap": 0.594,
+      "top10_overlap": 0.761,
+      "win_logloss": 0.1178,
+      "podium_brier": 0.0698,
+      "races": 23
+    }
+  },
+  "dnf_auc_2025_26": 0.638,
+  "feature_importance": {
+    "grid": 0.3321000039577484,
+    "quali_pos": 0.18150000274181366,
+    "drv_form_pts": 0.1526000052690506,
+    "team_form_pts": 0.07349999994039536,
+    "team_quali_form": 0.060499999672174454,
+    "quali_gap_pct": 0.05660000070929527,
+    "drv_form_pos": 0.032600000500679016,
+    "drv_quali_form": 0.01730000041425228,
+    "teammate_gap_pct": 0.014800000004470348,
+    "drv_dnf_rate": 0.01269999984651804,
+    "drv_starts": 0.01140000019222498,
+    "circuit_overtaking": 0.010999999940395355,
+    "grid_penalty": 0.010900000110268593,
+    "round": 0.009399999864399433,
+    "reg_reset_season": 0.008999999612569809,
+    "team_dnf_rate": 0.007499999832361937,
+    "n_cars": 0.006599999964237213
+  },
+  "bootstrap_win_logloss_gain": {
+    "mean_gain": 0.0267,
+    "ci95": [
+      0.0194,
+      0.0358
+    ],
+    "share_bootstrap_positive": 1.0
+  }
+}
