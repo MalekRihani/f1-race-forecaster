@@ -1,0 +1,40 @@
+name: Reproduce results
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["*.py", "requirements.txt", ".github/workflows/pipeline.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Download F1DB (pinned release v2026.23.0)
+        run: |
+          mkdir -p data
+          curl -sL -o data/f1db-csv.zip https://github.com/f1db/f1db/releases/download/v2026.23.0/f1db-csv.zip
+          unzip -o -q data/f1db-csv.zip -d data
+      - name: Features
+        run: python features.py
+      - name: Train, simulate, evaluate
+        run: python model.py
+      - name: Figures
+        run: python visualize.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add outputs
+          git commit -m "Update results from pipeline run" || echo "nothing to commit"
+          git push
